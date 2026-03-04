@@ -10,7 +10,7 @@ class CheckedInsulinSubmit extends FormBloc<String, String> {
   CheckedInsulinSubmit({
     required this.procedureOnlineCubit,
     required this.medicalTakeInsulin,
-    this.plus: 0,
+    this.plus = 0,
   });
   @override
   Future<void> onSubmitting() async {

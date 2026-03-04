@@ -65,22 +65,21 @@ ThemeData winterTheme(Brightness brightness) {
     visualDensity: VisualDensity.adaptivePlatformDensity,
 
     //set the color of the text
-
     textTheme: const TextTheme(
-      //cỡ chữ của title/ appbar là headline1
-      headline1: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
-      //cỡ chữ của Text là headline6
-      headline6: TextStyle(fontSize: 17.0, fontWeight: FontWeight.bold),
+      //cỡ chữ của title/ appbar là displayLarge (headline1)
+      displayLarge: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
+      //cỡ chữ của Text là titleLarge (headline6)
+      titleLarge: TextStyle(fontSize: 17.0, fontWeight: FontWeight.bold),
       //cỡ chữ của text trong button
-      button: TextStyle(fontSize: 14.0),
+      labelLarge: TextStyle(fontSize: 14.0),
 
-      bodyText2: TextStyle(fontSize: 16.0),
+      bodyMedium: TextStyle(fontSize: 16.0),
       //cỡ chữ của textformfield, cỡ chữ to để bác sĩ vào điền cho dễ nhìn
-      subtitle1: TextStyle(fontSize: 18.0),
+      titleMedium: TextStyle(fontSize: 18.0),
       //cỡ chữ label
-      subtitle2: TextStyle(fontSize: 18.0),
+      titleSmall: TextStyle(fontSize: 18.0),
       //cỡ chữ error
-      caption: TextStyle(fontSize: 12.0),
+      bodySmall: TextStyle(fontSize: 12.0),
     ),
   );
 }
@@ -91,14 +90,17 @@ ThemeData summerTheme(Brightness brightness) {
   return ThemeData(
     brightness: brightness,
     primarySwatch: Colors.lightBlue,
-    backgroundColor: Colors.white,
+    colorScheme: ColorScheme.fromSwatch(
+      primarySwatch: Colors.lightBlue,
+      backgroundColor: Colors.white,
+    ),
     scaffoldBackgroundColor: Colors.white,
     textTheme: const TextTheme(
-      headline1: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
-      headline6: TextStyle(
+      displayLarge: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
+      titleLarge: TextStyle(
         fontSize: 18.0,
       ),
-      bodyText2: TextStyle(fontSize: 20.0, fontFamily: 'Raleway'),
+      bodyMedium: TextStyle(fontSize: 20.0, fontFamily: 'Raleway'),
     ),
   );
 }
@@ -107,14 +109,17 @@ ThemeData summerTheme(Brightness brightness) {
 ThemeData autumnTheme(Brightness brightness) {
   return ThemeData(
     primarySwatch: Colors.orange,
-    backgroundColor: Colors.white,
+    colorScheme: ColorScheme.fromSwatch(
+      primarySwatch: Colors.orange,
+      backgroundColor: Colors.white,
+    ),
     scaffoldBackgroundColor: Colors.white,
     textTheme: const TextTheme(
-      headline1: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
-      headline6: TextStyle(
+      displayLarge: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
+      titleLarge: TextStyle(
         fontSize: 18.0,
       ),
-      bodyText2: TextStyle(
+      bodyMedium: TextStyle(
         fontSize: 20.0,
         fontFamily: 'Hind',
       ),
@@ -130,13 +135,16 @@ ThemeData autumnTheme(Brightness brightness) {
 ThemeData springTheme(Brightness brightness) {
   return ThemeData(
     primarySwatch: Colors.green,
-    backgroundColor: Colors.white,
+    colorScheme: ColorScheme.fromSwatch(
+      primarySwatch: Colors.green,
+      backgroundColor: Colors.white,
+    ),
     brightness: Brightness.light,
     scaffoldBackgroundColor: Colors.white,
     textTheme: const TextTheme(
-      headline1: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
-      headline6: TextStyle(fontSize: 18.0),
-      bodyText2: TextStyle(fontSize: 20.0, fontFamily: 'Hind'),
+      displayLarge: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
+      titleLarge: TextStyle(fontSize: 18.0),
+      bodyMedium: TextStyle(fontSize: 20.0, fontFamily: 'Hind'),
     ),
   );
 }

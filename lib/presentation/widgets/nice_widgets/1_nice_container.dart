@@ -55,7 +55,7 @@ class SimpleContainer extends StatelessWidget {
           borderRadius: BorderRadius.circular(5),
           //viền đen
           border: Border.all(
-            color: Theme.of(context).backgroundColor,
+            color: Theme.of(context).colorScheme.surface,
             width: 1,
           ),
         ),

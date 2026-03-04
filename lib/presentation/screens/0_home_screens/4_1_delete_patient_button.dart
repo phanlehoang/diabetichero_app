@@ -21,7 +21,7 @@ class DeletePatientButton extends StatelessWidget {
       //làm sao để ấn vào chính giữa icon
       //increase size of button
       style: ElevatedButton.styleFrom(
-        primary: Colors.yellow.shade200,
+        backgroundColor: Colors.yellow.shade200,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),

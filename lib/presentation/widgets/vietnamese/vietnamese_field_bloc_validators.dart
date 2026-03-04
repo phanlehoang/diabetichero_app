@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_form_bloc/flutter_form_bloc.dart';
 
 class VietnameseFieldBlocValidators {
@@ -30,24 +29,26 @@ class VietnameseFieldBlocValidators {
 
   static Future<String?> isRegisteredEmail(String email) async {
     try {
-      // Fetch sign-in methods for the email address
-      final list =
-          await FirebaseAuth.instance.fetchSignInMethodsForEmail(email);
-
-      // In case list is not empty
-      if (list.isNotEmpty) {
-        // Return true because there is an existing
-        // user using the email address
-        return 'Email này đã được đăng ký';
-      } else {
-        // Return false because email adress is not in use
+      // fetchSignInMethodsForEmail bị xóa trong firebase_auth 6.x vì lý do bảo mật.
+      // Thay thế: thử sign-in với password sai để kiểm tra email có tồn tại không.
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: '\$_dummy_check_\$',
+      );
+      return 'Email này đã được đăng ký';
+    } on FirebaseAuthException catch (e) {
+      switch (e.code) {
+        case 'user-not-found':
+          return null; // Email chưa được đăng ký
+        case 'wrong-password':
+        case 'invalid-credential':
+          return 'Email này đã được đăng ký'; // Email tồn tại
+        default:
+          return null;
       }
-    } catch (error) {
-      // Handle error
-      // ...
+    } catch (_) {
       return 'Lỗi';
     }
-    return null;
   }
 
   //6 chữ

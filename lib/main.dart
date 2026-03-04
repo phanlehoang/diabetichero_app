@@ -21,14 +21,15 @@ import 'logic/status_cubit/time_check/time_check_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  HydratedBloc.storage = await HydratedStorage.build(
+  final storage = await HydratedStorage.build(
       storageDirectory: await getApplicationDocumentsDirectory());
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  runApp(MyApp(
-    appRouter: AppRouter(),
-  ));
+  HydratedBlocOverrides.runZoned(
+    () => runApp(MyApp(appRouter: AppRouter())),
+    storage: storage,
+  );
 }
 
 class MyApp extends StatelessWidget {
