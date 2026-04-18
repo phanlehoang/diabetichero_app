@@ -16,13 +16,9 @@ class MouthRegimen extends Regimen {
     required String name,
     required List<dynamic> medicalActions,
     required this.healthConditions,
-    required this.weight, 
+    required this.weight,
     required MouthProcedureStatus status,
-  }) : super(
-          beginTime: beginTime,
-          name: name,
-          medicalActions: medicalActions,
-        );
+  }) : super(beginTime: beginTime, name: name, medicalActions: medicalActions);
   //toString
   @override
   String toString() {
@@ -36,24 +32,21 @@ class MouthRegimen extends Regimen {
        }''';
   }
 
- factory MouthRegimen.fromMap(Map<String, dynamic> map) {
-  if (map == null) {
-    throw ArgumentError('Map không thể null khi tạo MouthRegimen.');
+  factory MouthRegimen.fromMap(Map<String, dynamic> map) {
+    return MouthRegimen(
+      symptoms: map['symptoms'] ?? {},
+      weight: map['weight'] ?? 0,
+      beginTime: (map['beginTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      name: map['name'] ?? 'Unknown',
+      status: map['status'] != ""
+          ? StringToEnum.stringToMouthProcedureStatus(map['status'])
+          : MouthProcedureStatus.baseBolus,
+      medicalActions: ListMedicalFromListMap.medicalActions(
+        map['medicalActions'] ?? [],
+      ),
+      healthConditions: List<String>.from(map['healthConditions'] ?? []),
+    );
   }
-
-  return MouthRegimen(
-    symptoms: map['symptoms'] ?? {},
-    weight: map['weight'] ?? 0,
-    beginTime: (map['beginTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
-    name: map['name'] ?? 'Unknown',
-    status: map['status'] != ""
-        ? StringToEnum.stringToMouthProcedureStatus(map['status'])
-        : MouthProcedureStatus.baseBolus,
-    medicalActions:
-        ListMedicalFromListMap.medicalActions(map['medicalActions'] ?? []),
-    healthConditions: List<String>.from(map['healthConditions'] ?? []),
-  );
-}
 
   Map<String, dynamic> toMap() {
     return {
@@ -63,7 +56,7 @@ class MouthRegimen extends Regimen {
       'name': name,
       'medicalActions': medicalActions,
       'healthConditions': healthConditions,
-      'status': EnumToString.enumToString(status),    
+      'status': EnumToString.enumToString(status),
     };
   }
 }

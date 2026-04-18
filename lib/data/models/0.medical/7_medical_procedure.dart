@@ -1,10 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../manager/2_profile.dart';
 import '../enum/enums.dart';
 import '../time_controller/2_sonde_range.dart';
 import '../time_controller/3_TPN_range.dart';
@@ -101,10 +99,7 @@ abstract class MedicalProcedure {
 
   //toDataMap
   Map<String, dynamic> toDataMap() {
-    final map1 = {
-      'name': name,
-      'beginTime': beginTime,
-    };
+    final map1 = {'name': name, 'beginTime': beginTime};
     return {...map1, ...state.toMap()};
   }
 }

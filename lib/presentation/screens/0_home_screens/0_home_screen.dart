@@ -18,7 +18,7 @@ import '1_find_group.dart';
 import '4_list_patients.dart';
 
 class HomeScreen extends StatelessWidget {
-  HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     //var trial = searchGroupId('groups', id)

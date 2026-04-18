@@ -29,7 +29,7 @@ class LoginScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: <Widget>[
-            DoctorImageLogin(),
+            DoctorAvatar(),
             WelcomeBackWidget(),
             LoginForm(),
           ],

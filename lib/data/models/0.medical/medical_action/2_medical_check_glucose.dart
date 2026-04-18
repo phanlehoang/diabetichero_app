@@ -11,6 +11,7 @@ class MedicalCheckGlucose extends MedicalAction {
   MedicalCheckGlucose clone() {
     return MedicalCheckGlucose(time: time, glucoseUI: glucoseUI);
   }
+
   //props
   @override
   List<Object?> get props => [this.time, this.glucoseUI];
@@ -43,7 +44,7 @@ class MedicalCheckGlucose extends MedicalAction {
 
   String toNiceString() {
     String amount = this.glucoseUI.toString();
-    return '$amount mol/l';
+    return '$amount mmol/l';
   }
 }
 

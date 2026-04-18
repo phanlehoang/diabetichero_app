@@ -15,101 +15,152 @@ class ForgetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-    return Container(
-        decoration: BoxDecoration(
-            gradient: new LinearGradient(
-          colors: [Colors.blue, Colors.lightBlueAccent],
-        )),
-        child: Scaffold(
-            body: NiceInternetScreen(
-                child: Stack(children: [
-          Container(
-            height: height * 0.15,
+
+    return Scaffold(
+      body: Container(
+        height: double.infinity,
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF81D4FA), // Màu xanh nhạt y tế
+              Colors.white,
+            ],
           ),
-          Container(
-            margin: EdgeInsets.only(top: height * 0.15),
-            height: height * 0.85,
-            decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(50),
-                    topRight: Radius.circular(50))),
-            child: ListView(children: [
-              SizedBox(height: height * 0.08),
-              Text(
-                'Đặt lại mật khẩu'.toUpperCase(),
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(
-                height: height * 0.01,
-              ),
-              Center(
-                child: Container(
-                  height: 1,
-                  width: width * 0.8,
-                  color: Colors.grey,
+        ),
+        child: NiceInternetScreen(
+          child: SafeArea(
+            bottom: false,
+            child: Stack(
+              children: [
+                // Nút Back
+                Positioned(
+                  top: 10,
+                  left: 10,
+                  child: IconButton(
+                    icon: const Icon(Icons.arrow_back_ios_new,
+                        color: Colors.white),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: height * 0.15,
-              ),
-              Column(
-                children: [
-                  const SizedBox(height: 20),
-                  const Text(
-                    'Nhập email của bạn để đặt lại mật khẩu',
-                  ),
-                  const SizedBox(height: 20),
-                  BlocProvider<ResetPasswordFormBloc>(
-                    create: (context) => ResetPasswordFormBloc(),
-                    child: Builder(builder: (ct) {
-                      final formBloc =
-                          BlocProvider.of<ResetPasswordFormBloc>(ct);
-                      return FormBlocListener(
-                        formBloc: formBloc,
-                        onSuccess: (context, state) {
-                          showToast('Đã gửi email');
-                        },
-                        onFailure: (context, state) {
-                          showToast('Có lỗi xảy ra');
-                        },
-                        child: Column(
-                          //cho vào giữa
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.95,
-                              child: TextFieldBlocBuilder(
-                                textFieldBloc: formBloc.email,
-                                keyboardType: TextInputType.emailAddress,
-                                decoration: const InputDecoration(
-                                  labelText: 'Email',
-                                  prefixIcon: Icon(Icons.email),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            NiceButton(
-                                text: 'Gửi',
-                                onTap: () {
-                                  formBloc.submit();
-                                }),
-                          ],
+
+                // Phần nội dung form
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    height: height * 0.85,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(50),
+                        topRight: Radius.circular(50),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 10,
+                          offset: Offset(0, -5),
                         ),
-                      );
-                    }),
+                      ],
+                    ),
+                    child: ListView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      children: [
+                        SizedBox(height: height * 0.06),
+                        const Text(
+                          'ĐẶT LẠI MẬT KHẨU',
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF2C3E50),
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: height * 0.02),
+                        Center(
+                          child: Container(
+                            height: 3,
+                            width: width * 0.2,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF81D4FA),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: height * 0.08),
+                        const Text(
+                          'Vui lòng nhập địa chỉ email đã đăng ký.\nChúng tôi sẽ gửi cho bạn đường dẫn để đặt lại mật khẩu.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Colors.black54,
+                            height: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 30),
+                        BlocProvider<ResetPasswordFormBloc>(
+                          create: (context) => ResetPasswordFormBloc(),
+                          child: Builder(builder: (ct) {
+                            final formBloc =
+                                BlocProvider.of<ResetPasswordFormBloc>(ct);
+                            return FormBlocListener(
+                              formBloc: formBloc,
+                              onSuccess: (context, state) {
+                                showToast(
+                                    'Đã gửi email. Vui lòng kiểm tra hộp thư!');
+                              },
+                              onFailure: (context, state) {
+                                showToast(state.failureResponse?.toString() ??
+                                    'Không thể gửi email. Vui lòng thử lại!');
+                              },
+                              child: Column(
+                                children: [
+                                  TextFieldBlocBuilder(
+                                    textFieldBloc: formBloc.email,
+                                    keyboardType: TextInputType.emailAddress,
+                                    decoration: InputDecoration(
+                                      labelText: 'Email của bạn',
+                                      prefixIcon:
+                                          const Icon(Icons.email_outlined),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 30),
+                                  NiceButton(
+                                    text: 'Gửi yêu cầu',
+                                    onTap: () {
+                                      FocusScope.of(context)
+                                          .unfocus(); // Ẩn bàn phím khi bấm
+                                      formBloc.submit();
+                                    },
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ]),
-          )
-        ]))));
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
-//làm sao thay đổi nội dung bức thư viết cho email này
-//https://firebase.google.com/docs/auth/web/manage-users?authuser=0#send_a_user_a_verification_email
+// ---------------------------------------------------------
+// PHẦN LOGIC XỬ LÝ (BLOC & FIREBASE)
+// ---------------------------------------------------------
+
 class ResetPasswordFormBloc extends FormBloc<String, String> {
   final email = TextFieldBloc(
     validators: [
@@ -117,10 +168,11 @@ class ResetPasswordFormBloc extends FormBloc<String, String> {
       VietnameseFieldBlocValidators.email
     ],
   );
-  //add field blocs to the form bloc
+
   ResetPasswordFormBloc() {
     addFieldBlocs(fieldBlocs: [email]);
   }
+
   @override
   FutureOr<void> onSubmitting() {
     resetPassword(email: email.value).then((status) {

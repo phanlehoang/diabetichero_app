@@ -1,7 +1,6 @@
 import '../enum/enums.dart';
 import '../0.medical/4_regimen.dart';
 import '../0.medical/6_procedure_state.dart';
-import 'glucose_solve.dart';
 
 class TPNGlucoseSolve {
   static GlucoseEvaluation eval(num glucose) {

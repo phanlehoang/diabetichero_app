@@ -13,44 +13,39 @@ class MouthProcedureOnlineCubit extends MouthProcedureCubit {
   MouthProcedureOnlineCubit({
     required Profile profile,
     required String procedureId,
-  }) : super(
-          profile: profile,
-          procedureId: procedureId,
-        ) {
-    regimensSubscription =
-        procedureRef.collection('regimens').snapshots().listen((event) {
-      List<MouthRegimen> regimens = [];
-      List<dynamic> list = event.docs.map((e) => e.data()).toList();
-      for (dynamic x in list) {
-        regimens.add(MouthRegimen.fromMap(x));
-      }
-      emit(MouthProcedure(
-        beginTime: state.beginTime,
-        status: state.status,
-        regimens: regimens,
-        name: state.name,
-      ));
-    });
+  }) : super(profile: profile, procedureId: procedureId) {
+    regimensSubscription = procedureRef
+        .collection('regimens')
+        .snapshots()
+        .listen((event) {
+          List<MouthRegimen> regimens = [];
+          List<dynamic> list = event.docs.map((e) => e.data()).toList();
+          for (dynamic x in list) {
+            regimens.add(MouthRegimen.fromMap(x));
+          }
+          emit(
+            MouthProcedure(
+              beginTime: state.beginTime,
+              status: state.status,
+              regimens: regimens,
+              name: state.name,
+            ),
+          );
+        });
     procedureStateSubscription = procedureRef.snapshots().listen((event) {
       //event error
       final data = event.data() as Map<String, dynamic>;
-      if (data == null) {
-        emit(MouthProcedure(
+      MouthProcedureStatus status = StringToEnum.stringToMouthProcedureStatus(
+        data['status'],
+      );
+      emit(
+        MouthProcedure(
           beginTime: state.beginTime,
-          status: MouthProcedureStatus.loading,
+          status: status,
+          name: data['name'],
           regimens: state.regimens,
-          name: 'không có data',
-        ));
-        return;
-      }
-      MouthProcedureStatus status =
-          StringToEnum.stringToMouthProcedureStatus(data['status']);
-      emit(MouthProcedure(
-        beginTime: state.beginTime,
-        status: status,
-        name: data['name'],
-        regimens: state.regimens,
-      ));
+        ),
+      );
     });
   }
   //emit

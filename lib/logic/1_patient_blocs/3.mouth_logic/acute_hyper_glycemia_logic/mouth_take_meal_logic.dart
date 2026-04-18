@@ -5,8 +5,6 @@ import 'package:diabetichero_app/data/models/time_controller/4_mouth_range/mouth
 import 'package:diabetichero_app/logic/1_patient_blocs/3.mouth_logic/acute_hyper_glycemia_logic/mouth_fast_insulin_logic.dart';
 
 import '../../../../data/models/3.mouth/2.mouth_procedure.dart';
-import '../../../../data/models/0.medical/medical_action/3_medical_take_insulin.dart';
-import 'mouth_fast_insulin_guide.dart';
 
 class MouthTakeMealLogic {
   final MouthProcedure mouthProcedure;
@@ -26,8 +24,9 @@ class MouthTakeMealLogic {
   }
 
   DateTime get lastFastInsulinTime {
-    final logicFastInsulin =
-        MouthFastInsulinLogic(mouthProcedure: mouthProcedure);
+    final logicFastInsulin = MouthFastInsulinLogic(
+      mouthProcedure: mouthProcedure,
+    );
     return logicFastInsulin.lastFastInsulinTime;
   }
 

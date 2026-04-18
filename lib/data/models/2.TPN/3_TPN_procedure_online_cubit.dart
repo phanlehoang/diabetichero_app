@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../enum/enums.dart';
@@ -12,8 +10,8 @@ import '../0.medical/7.1_medical_procedure_cubit.dart';
 import '1_TPN_procedure.dart';
 
 class TPNProcedureOnlineCubit extends MedicalProcedureCubit {
-  late StreamSubscription? regimensSubscription;
-  late StreamSubscription? procedureStateSubscription;
+  StreamSubscription? regimensSubscription;
+  StreamSubscription? procedureStateSubscription;
 
   TPNProcedureOnlineCubit({
     required Profile profile,
@@ -26,18 +24,23 @@ class TPNProcedureOnlineCubit extends MedicalProcedureCubit {
         procedureRef.collection('regimens').snapshots().listen((event) {
       List<Regimen> regimens = [];
       List<dynamic> list = event.docs.map((e) => e.data()).toList();
+
       for (dynamic x in list) {
         regimens.add(Regimen.fromMap(x));
       }
+
+      // SỬA LỖI CHÍ MẠNG: Sắp xếp lại trục thời gian từ cũ đến mới
+      regimens.sort((a, b) => a.beginTime.compareTo(b.beginTime));
+
       emit(TPNProcedure(
         beginTime: state.beginTime,
         state: state.state,
         regimens: regimens,
       ));
     });
+
     procedureStateSubscription = procedureRef.snapshots().listen((event) {
-      //event error
-      if (event.data() == null) {
+      if (!event.exists || event.data() == null) {
         emit(TPNProcedure(
           beginTime: state.beginTime,
           state: ProcedureState(
@@ -47,6 +50,7 @@ class TPNProcedureOnlineCubit extends MedicalProcedureCubit {
         ));
         return;
       }
+
       ProcedureState TPNState =
           ProcedureState.fromMap(event.data() as Map<String, dynamic>);
       emit(TPNProcedure(
@@ -56,7 +60,7 @@ class TPNProcedureOnlineCubit extends MedicalProcedureCubit {
       ));
     });
   }
-  //emit
+
   @override
   Future<void> close() {
     regimensSubscription?.cancel();
@@ -65,7 +69,6 @@ class TPNProcedureOnlineCubit extends MedicalProcedureCubit {
   }
 }
 
-//init
 TPNProcedure TPNProcedureOnlineInitial() {
   return TPNProcedure(
     status: 'Đang tải',
